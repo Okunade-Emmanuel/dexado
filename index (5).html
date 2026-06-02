@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dexado.ca – Ex-CRA Audit Expertise On Your Side</title>
+  <meta name="description" content="Work with a trusted tax accountant in Ottawa led by an Ex-CRA auditor with 20+ years experience. Bookkeeping, tax planning & CRA audit protection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C0392B;
+      --red-dark: #a93226;
+      --navy: #1B2A4A;
+      --navy-light: #243558;
+      --white: #ffffff;
+      --off-white: #f5f5f5;
+      --gray: #666;
+      --light-gray: #e8e8e8;
+      --text: #222;
+      --font-heading: 'Merriweather', Georgia, serif;
+      --font-body: 'Open Sans', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); background: #fff; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── TOP BAR ─── */
+    .top-bar {
+      background: var(--red);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: #fff; font-weight: 600; }
+    .top-bar a:hover { text-decoration: underline; }
+
+    /* ─── NAV ─── */
+    .navbar {
+      background: #fff;
+      border-bottom: 2px solid var(--light-gray);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .logo img { height: 52px; }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text .brand {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .logo-text .brand span { color: var(--red); }
+    .logo-text .tagline { font-size: 10px; color: var(--gray); letter-spacing: 0.5px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-links .has-dropdown { position: relative; }
+    .nav-links .has-dropdown::after { content: ' ▾'; font-size: 10px; }
+    .nav-links .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      min-width: 240px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      border-top: 3px solid var(--red);
+      display: none;
+      z-index: 200;
+    }
+    .nav-links .has-dropdown:hover .dropdown { display: block; }
+    .dropdown a {
+      display: block;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+      border-bottom: 1px solid #f0f0f0;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .dropdown a:hover { background: var(--off-white); color: var(--red); }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--navy); display: block; }
+
+    /* ─── CONTAINER ─── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+
+    /* Slideshow background */
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: slideShow 20s infinite;
+    }
+    .hero-slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(27,42,74,0.92) 0%, rgba(27,42,74,0.60) 60%, rgba(192,57,43,0.25) 100%);
+    }
+    .hero-slide:nth-child(1) {
+      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1400&q=80');
+      animation-delay: 0s;
+    }
+    .hero-slide:nth-child(2) {
+      background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400&q=80');
+      animation-delay: 5s;
+    }
+    .hero-slide:nth-child(3) {
+      background-image: url('https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=1400&q=80');
+      animation-delay: 10s;
+    }
+    .hero-slide:nth-child(4) {
+      background-image: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1400&q=80');
+      animation-delay: 15s;
+    }
+
+    @keyframes slideShow {
+      0%   { opacity: 0; transform: scale(1.04); }
+      5%   { opacity: 1; transform: scale(1.04); }
+      20%  { opacity: 1; transform: scale(1); }
+      25%  { opacity: 0; transform: scale(1); }
+      100% { opacity: 0; }
+    }
+
+    /* Slide dots */
+    .hero-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+    .hero-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .hero-dot.active { background: var(--red); width: 24px; border-radius: 4px; }
+
+    /* Slide label badge — what is happening in the image */
+    .slide-label {
+      position: absolute;
+      bottom: 60px;
+      right: 40px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .slide-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity .4s, transform .4s;
+    }
+    .slide-badge.visible { opacity: 1; transform: translateX(0); }
+
+    /* Animated text switcher inside hero */
+    .hero-text-switcher {
+      overflow: hidden;
+      height: 1.3em;
+      position: relative;
+    }
+    .hero-text-switcher span {
+      display: block;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: textCycle 20s infinite;
+      white-space: nowrap;
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900;
+      color: var(--red);
+    }
+    .hero-text-switcher span:nth-child(1) { animation-delay: 0s; }
+    .hero-text-switcher span:nth-child(2) { animation-delay: 5s; }
+    .hero-text-switcher span:nth-child(3) { animation-delay: 10s; }
+    .hero-text-switcher span:nth-child(4) { animation-delay: 15s; }
+
+    @keyframes textCycle {
+      0%   { opacity: 0; transform: translateY(30px); }
+      5%   { opacity: 1; transform: translateY(0); }
+      20%  { opacity: 1; transform: translateY(0); }
+      25%  { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 0; }
+    }
+
+    /* Animated stat counter strip inside hero */
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-stat:nth-child(1) { animation-delay: .2s; }
+    .hero-stat:nth-child(2) { animation-delay: .4s; }
+    .hero-stat:nth-child(3) { animation-delay: .6s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-stat .num {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat .num em { color: var(--red); font-style: normal; }
+    .hero-stat .desc { font-size: 12px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Hero content above slides */
+    .hero > .container { position: relative; z-index: 2; padding-top: 90px; padding-bottom: 90px; }
+    .hero-content { max-width: 600px; }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--red);
+      background: rgba(192,57,43,0.15);
+      border-left: 3px solid var(--red);
+      padding: 6px 12px;
+      display: inline-block;
+      margin-bottom: 24px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      animation: fadeUp .7s ease .1s both;
+    }
+    .hero p.sub {
+      font-size: 16px;
+      opacity: 0.85;
+      line-height: 1.7;
+      margin: 20px 0 32px;
+      max-width: 500px;
+      animation: fadeUp .7s ease .3s both;
+    }
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp .7s ease .4s both;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 2px solid var(--red);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: #fff; color: var(--navy); }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--light-gray);
+      padding: 24px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 24px;
+      border-right: 1px solid var(--light-gray);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon { color: var(--red); font-size: 28px; flex-shrink: 0; }
+    .stat-text .label { font-size: 12px; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-text .value { font-size: 14px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+    /* ─── SECTION LABELS ─── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    /* ─── ABOUT ─── */
+    .about { padding: 80px 0; background: #fff; }
+    .about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img {
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img img { width: 100%; height: 400px; object-fit: cover; }
+    .about-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .about-content p { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 16px; }
+    .about-bullets { list-style: none; margin: 20px 0 28px; }
+    .about-bullets li {
+      font-size: 14px;
+      color: #444;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .about-bullets li::before { content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* ─── SERVICES OVERVIEW ─── */
+    .services-overview { padding: 80px 0; background: var(--off-white); }
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .section-header p { font-size: 16px; color: var(--gray); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      border-top: 3px solid var(--red);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: #fff;
+      font-size: 22px;
+    }
+    .service-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.4; }
+    .service-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .services-overview .btn-primary { display: block; width: fit-content; margin: 40px auto 0; }
+
+    /* ─── WHY CHOOSE ─── */
+    .why-choose { padding: 80px 0; background: #fff; }
+    .why-choose .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .why-img img { width: 100%; height: 420px; object-fit: cover; }
+    .stats-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat-box {
+      background: var(--off-white);
+      padding: 24px;
+      text-align: center;
+      border-left: 4px solid var(--red);
+    }
+    .stat-box .num {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--navy);
+      display: block;
+    }
+    .stat-box .desc { font-size: 13px; color: var(--gray); margin-top: 4px; }
+
+    /* ─── APPROACH ─── */
+    .approach {
+      background: var(--navy);
+      color: #fff;
+      padding: 80px 0;
+    }
+    .approach .section-header h2 { color: #fff; }
+    .approach .section-header p { color: rgba(255,255,255,0.7); }
+    .approach-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .approach-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: rgba(192,57,43,0.5);
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { padding: 80px 0; background: var(--off-white); }
+    .testimonial-card {
+      background: #fff;
+      padding: 40px;
+      max-width: 740px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--font-heading);
+      font-size: 80px;
+      color: var(--red);
+      position: absolute;
+      top: 10px;
+      left: 24px;
+      line-height: 1;
+    }
+    .testimonial-card p {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.8;
+      font-style: italic;
+      padding-left: 20px;
+    }
+    .testimonial-author {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      padding-left: 20px;
+    }
+    .testimonial-dots { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--light-gray); cursor: pointer; }
+    .dot.active { background: var(--red); }
+
+    /* ─── SERVICES LIST ─── */
+    .services-list { padding: 80px 0; background: var(--navy); }
+    .services-list .section-header h2 { color: #fff; }
+    .services-list .section-header p { color: rgba(255,255,255,0.7); }
+    .services-list-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .service-row {
+      background: var(--navy-light);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 28px;
+      cursor: pointer;
+      transition: background .2s;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .service-row:hover { background: rgba(192,57,43,0.15); }
+    .service-row-icon {
+      width: 46px; height: 46px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .service-row-content { flex: 1; }
+    .service-row-content h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .service-row-content p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+    .service-row-arrow { color: rgba(255,255,255,0.4); font-size: 18px; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      padding: 60px 0;
+      background: var(--off-white);
+      border-top: 4px solid var(--red);
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .cta-text .icon { font-size: 36px; color: var(--red); margin-bottom: 12px; }
+    .cta-text h2 {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .cta-text p { font-size: 15px; color: var(--gray); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.85);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .brand-name {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .footer-brand .brand-name span { color: var(--red); }
+    .footer-brand .brand-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.65); }
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.65); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--red); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .footer-contact-item .ico { color: var(--red); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+    .footer-contact-item span { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+    .footer-contact-item a { color: rgba(255,255,255,0.65); }
+    .footer-contact-item a:hover { color: var(--red); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--navy);
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        z-index: 999;
+      }
+      .nav-links.open a { color: #fff; font-size: 18px; }
+      .about .container, .why-choose .container { grid-template-columns: 1fr; }
+      .about-img img, .why-img img { height: 280px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .approach-steps { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+      .approach-steps::before { display: none; }
+      .services-list-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--light-gray); }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-boxes { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .approach-steps { grid-template-columns: 1fr; }
+      .services-list-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container">
+      <a href="mailto:info@dexado.ca">info@dexado.ca</a>
+      <a href="tel:6137028671">Call Us 613-702-8671</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo-text" aria-label="Dexado Home">
+        <span class="brand"><span>DEX</span>ADO</span>
+        <span class="tagline">Ex-CRA Expert · Accounting and Tax</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About Us</a></li>
+        <li class="has-dropdown">
+          <a href="#services">Services</a>
+          <ul class="dropdown">
+            <li><a href="#services">CRA Audit Assistance</a></li>
+            <li><a href="#services">Tax Services</a></li>
+            <li><a href="#services">Small Business Accounting</a></li>
+            <li><a href="#services">Cloud Bookkeeping</a></li>
+            <li><a href="#services">Business Advisory</a></li>
+            <li><a href="#services">Tax Disputes &amp; Objections</a></li>
+            <li><a href="#services">CRA Investigations</a></li>
+            <li><a href="#services">Mock Tax Audits</a></li>
+          </ul>
+        </li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+
+    <!-- Background slideshow — each slide shows a different brand activity -->
+    <div class="hero-slides" aria-hidden="true">
+      <!-- Slide 1: Tax filing / accounting desk -->
+      <div class="hero-slide"></div>
+      <!-- Slide 2: Financial documents / tax audit paperwork -->
+      <div class="hero-slide"></div>
+      <!-- Slide 3: Ottawa parliament / Canada federal context -->
+      <div class="hero-slide"></div>
+      <!-- Slide 4: Professional handshake / advisory meeting -->
+      <div class="hero-slide"></div>
+    </div>
+
+    <!-- Slide context labels — bottom right -->
+    <div class="slide-label" aria-hidden="true">
+      <div class="slide-badge" id="slideBadge">Tax Filing & Compliance</div>
+    </div>
+
+    <!-- Dot navigation -->
+    <div class="hero-dots" role="tablist" aria-label="Hero slides">
+      <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+      <button class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-eyebrow">Ex-CRA Auditor &nbsp;·&nbsp; CPA Ontario Registered</div>
+
+        <h1>Ex-CRA Audit<br/>Expertise On Your Side</h1>
+
+        <!-- Animated cycling sub-headline that reflects what the brand does -->
+        <div class="hero-text-switcher" aria-live="polite">
+          <span>CRA Audit Protection</span>
+          <span>Tax Dispute Resolution</span>
+          <span>Small Business Accounting</span>
+          <span>Strategic Tax Planning</span>
+        </div>
+
+        <p class="sub">A proactive accounting and tax advisory—supporting business owners at every stage, from startup to growth and exit.</p>
+
+        <div class="btn-group">
+          <a href="#contact" class="btn-primary">Book a Consultation</a>
+          <a href="tel:6137028671" class="btn-outline">Call 613-702-8671</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="num">20<em>+</em></span>
+            <span class="desc">Years Experience</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">200<em>+</em></span>
+            <span class="desc">Tax Audits Handled</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">100<em>%</em></span>
+            <span class="desc">Client Focused</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">🏛️</div>
+          <div class="stat-text">
+            <div class="label">Ex-CRA Auditor</div>
+            <div class="value">First-hand knowledge of CRA operations</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📅</div>
+          <div class="stat-text">
+            <div class="label">20+ Years</div>
+            <div class="value">Accounting, tax &amp; audit experience</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🔍</div>
+          <div class="stat-text">
+            <div class="label">200+ Tax Audits</div>
+            <div class="value">Completed during CRA auditing career</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🤝</div>
+          <div class="stat-text">
+            <div class="label">Trusted Advisor</div>
+            <div class="value">For individuals &amp; businesses across Canada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=80" alt="Boris Davidkov – Ex-CRA Tax Accountant Ottawa" />
+      </div>
+      <div class="about-content">
+        <p class="section-label">About Dexado</p>
+        <h2>Experience That<br/>Makes A Difference</h2>
+        <p>Dexado is led by Boris Davidkov, CPA, CA, CBV, CFE — an Ex-CRA Auditor with over 20 years of experience in taxation, auditing, and advisory.</p>
+        <p>We help individuals and businesses resolve tax issues, improve compliance, and plan strategically for long-term financial success.</p>
+        <ul class="about-bullets">
+          <li>We prepare "CRA Audit Proofed" tax returns and prevent CRA audits</li>
+          <li>We solve tax issues and assist during CRA Audits and objection processes</li>
+          <li>We are CRA Audit Experts — we understand how the CRA operates</li>
+          <li>We create value greater than the price our clients pay</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Learn More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="services-overview" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Services</p>
+        <h2>Comprehensive Accounting<br/>&amp; Tax Solutions</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📋</div>
+          <h3>CRA Audit Assistance</h3>
+          <p>Expert representation and support for all types of CRA audits and reviews.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💰</div>
+          <h3>Tax Services</h3>
+          <p>Personal, corporate, and trust tax planning and filing to minimize tax and maximize savings.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Small Business Accounting</h3>
+          <p>Bookkeeping, financial statements, payroll &amp; year-end support so you can focus on your business.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">☁️</div>
+          <h3>Cloud Bookkeeping</h3>
+          <p>Modern cloud solutions to keep your books accurate, up-to-date and accessible anytime.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <h3>Business Advisory</h3>
+          <p>Strategic advice to help you grow, restructure and make informed business decisions.</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary">View All Services</a>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="why-choose">
+    <div class="container">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="Ottawa Parliament – Dexado Tax Accountant" />
+      </div>
+      <div class="why-content">
+        <p class="section-label">Why Choose Dexado?</p>
+        <h2 style="font-family:var(--font-heading);font-size:clamp(22px,3vw,34px);font-weight:900;color:var(--navy);line-height:1.3;margin-bottom:16px;">Knowledge. Experience. Results.</h2>
+        <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px;">With deep insight into how the CRA operates, we provide unmatched guidance and advocacy on your behalf.</p>
+        <div class="stats-boxes">
+          <div class="stat-box">
+            <span class="num">20+</span>
+            <div class="desc">Years of Experience</div>
+          </div>
+          <div class="stat-box">
+            <span class="num">200+</span>
+            <div class="desc">Tax Audits Completed</div>
+          </div>
+          <div class="stat-box">
+            <span class="num">100%</span>
+            <div class="desc">Client Focused Approach</div>
+          </div>
+          <div class="stat-box">
+            <span class="num">🇨🇦</span>
+            <div class="desc">Across Canada – Serving Clients Nationwide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:50px;">
+        <p class="section-label" style="color:var(--red);">Our Approach</p>
+        <h2>Proactive. Strategic. Personal.</h2>
+      </div>
+      <div class="approach-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Understand</h3>
+          <p>We take the time to understand your situation and goals.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Analyze</h3>
+          <p>We analyze and identify the best options for you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Strategize</h3>
+          <p>We build a clear strategy tailored to your needs.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Support</h3>
+          <p>We guide you every step of the way and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Client Success</p>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="testimonial-card">
+        <p>Boris's expertise as an Ex-CRA Auditor was a game changer for our audit. Professional, responsive and extremely knowledgeable. We felt protected every step of the way and the outcome exceeded our expectations.</p>
+        <div class="testimonial-author">– Business Owner, Ottawa</div>
+      </div>
+      <div class="testimonial-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES LIST -->
+  <section class="services-list">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:40px;">
+        <h2>Our Services</h2>
+        <p>Tailored accounting and tax solutions to help you stay compliant, save money, and grow.</p>
+      </div>
+      <div class="services-list-grid">
+        <div class="service-row">
+          <div class="service-row-icon">📋</div>
+          <div class="service-row-content">
+            <h3>CRA Audit Assistance</h3>
+            <p>Expert representation and support for all types of CRA audits and reviews.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+        <div class="service-row">
+          <div class="service-row-icon">💰</div>
+          <div class="service-row-content">
+            <h3>Tax Services</h3>
+            <p>Personal, corporate, and trust tax planning and filing to minimize tax and maximize savings.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+        <div class="service-row">
+          <div class="service-row-icon">📊</div>
+          <div class="service-row-content">
+            <h3>Small Business Accounting</h3>
+            <p>Bookkeeping, financial statements, payroll &amp; year-end support so you can focus on your business.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+        <div class="service-row">
+          <div class="service-row-icon">☁️</div>
+          <div class="service-row-content">
+            <h3>Cloud Bookkeeping</h3>
+            <p>Modern cloud solutions to keep your books accurate, up-to-date and accessible anytime.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+        <div class="service-row">
+          <div class="service-row-icon">📈</div>
+          <div class="service-row-content">
+            <h3>Business Advisory</h3>
+            <p>Strategic advice to help you grow, restructure and make informed business decisions.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+        <div class="service-row">
+          <div class="service-row-icon">⚖️</div>
+          <div class="service-row-content">
+            <h3>Tax Disputes &amp; Objections</h3>
+            <p>Preparation and submission of Notice of Objections and representation during Tax Disputes.</p>
+          </div>
+          <div class="service-row-arrow">›</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <div class="icon">📞</div>
+          <h2>Let's Solve Your Tax or<br/>Business Challenge</h2>
+          <p>Book a consultation and get the right strategy for your situation.</p>
+        </div>
+        <a href="tel:6137028671" class="btn-primary" style="white-space:nowrap;">Book a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name"><span>DEX</span>ADO</div>
+          <div class="brand-sub">Accounting and Tax</div>
+          <p>A proactive accounting and tax advisory—supporting business owners at every stage, from startup to growth and exit.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">CRA Audit Assistance</a></li>
+            <li><a href="#services">Tax Services</a></li>
+            <li><a href="#services">Small Business Accounting</a></li>
+            <li><a href="#services">Cloud Bookkeeping</a></li>
+            <li><a href="#services">Business Advisory</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <span class="ico">📞</span>
+            <span><a href="tel:6137028671">613-702-8671</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="ico">✉️</span>
+            <span><a href="mailto:info@dexado.ca">info@dexado.ca</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="ico">📍</span>
+            <span>Ottawa, Ontario, Canada</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Dexado Accounting and Tax. All rights reserved.</span>
+        <span><a href="#" style="color:rgba(255,255,255,0.4);">Terms &amp; Conditions</a> · <a href="#" style="color:rgba(255,255,255,0.4);">Privacy Policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('open');
+    }
+
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    // ── Hero slideshow logic ──
+    const slideLabels = [
+      'Tax Filing & Compliance',
+      'CRA Audit Representation',
+      'Ottawa — Serving Canada Nationwide',
+      'Advisory Meetings & Consultations'
+    ];
+    const slides = document.querySelectorAll('.hero-slide');
+    const heroDots = document.querySelectorAll('.hero-dot');
+    const badge = document.getElementById('slideBadge');
+    let current = 0;
+    const INTERVAL = 5000;
+
+    function goToSlide(n) {
+      current = n;
+      heroDots.forEach((d, i) => d.classList.toggle('active', i === n));
+      badge.classList.remove('visible');
+      setTimeout(() => {
+        badge.textContent = slideLabels[n];
+        badge.classList.add('visible');
+      }, 300);
+    }
+
+    // Sync dots with CSS animation (every 5s)
+    let heroTimer = setInterval(() => {
+      goToSlide((current + 1) % slides.length);
+    }, INTERVAL);
+
+    heroDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        clearInterval(heroTimer);
+        goToSlide(i);
+        heroTimer = setInterval(() => {
+          goToSlide((current + 1) % slides.length);
+        }, INTERVAL);
+      });
+    });
+
+    // Show first badge on load
+    setTimeout(() => {
+      badge.textContent = slideLabels[0];
+      badge.classList.add('visible');
+    }, 600);
+  </script>
+</body>
+</html>
